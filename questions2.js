@@ -299,7 +299,7 @@ answer:3
 {
 id:54,
 question:"Pada gambar berikut, berapa banyak kartu yang dimiliki CH?",
-img:"images/soal54.png",
+image:"images/soal54.png",
 options:[
 "1 kartu",
 "3 kartu",
