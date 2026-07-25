@@ -306,7 +306,7 @@ options:[
 "2 kartu",
 "4 kartu"
 ],
-answer:null
+answer:2
 },
 
 {
