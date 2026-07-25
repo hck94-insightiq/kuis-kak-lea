@@ -338,7 +338,7 @@ answer:3
 {
 id:57,
 question:"Pada gambar berikut, tanggal cetak CH adalah...",
-image:"soal57.png",
+image:"images/soal57.png",
 options:[
 "Tanggal 20",
 "Tanggal 06",
@@ -351,7 +351,7 @@ answer:null
 {
 id:58,
 question:"Pada gambar berikut, persentase autodebet CH adalah...",
-image:"soal58.png",
+image:"images/soal58.png",
 options:[
 "Tidak aktif",
 "100%",
@@ -377,7 +377,7 @@ answer:0
 {
 id:60,
 question:"Pada gambar di bawah ada berapa transaksi yang masih belum terposting?",
-image:"soal60.png",
+image:"images/soal60.png",
 options:[
 "1 transaksi",
 "Tidak ada transaksi",
