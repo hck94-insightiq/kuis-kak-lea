@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LATIHAN TEST TULIS 3 KARTU KREDIT</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="container">
+
+    <!-- ===================== -->
+    <!-- HALAMAN PEMBUKA -->
+    <!-- ===================== -->
+
+    <section id="startScreen" class="screen active">
+
+        <div class="logo">
+            🎃
+        </div>
+
+        <h1>
+            LATIHAN TEST TULIS
+            <br>
+            3 KARTU KREDIT
+        </h1>
+
+        <h3>
+            Halloween Edition
+        </h3>
+
+        <div class="card">
+
+            <h2>Petunjuk</h2>
+
+            <ul>
+
+                <li>Jumlah soal : <b>90</b></li>
+
+                <li>Waktu setiap soal : <b>30 Detik</b></li>
+
+                <li>Jawaban benar : <b>2 poin</b></li>
+
+                <li>Jawaban salah : <b>0 poin</b></li>
+
+                <li>Skor maksimum : <b>180 poin</b></li>
+
+                <li>Tekan tombol Mulai untuk memulai tes.</li>
+
+            </ul>
+
+        </div>
+
+        <button id="startBtn" class="btn-main">
+
+            👻 MULAI TES
+
+        </button>
+
+    </section>
+
+
+
+
+
+    <!-- ===================== -->
+    <!-- HALAMAN SOAL -->
+    <!-- ===================== -->
+
+    <section id="quizScreen" class="screen">
+
+        <div class="top">
+
+            <div class="progress">
+
+                <div id="progressBar"></div>
+
+            </div>
+
+            <div id="timer">
+
+                30
+
+            </div>
+
+        </div>
+
+        <div class="info">
+
+            <span id="questionNumber">
+
+                Soal 1 / 90
+
+            </span>
+
+        </div>
+
+        <div class="questionCard">
+
+            <h2 id="questionText">
+
+                Pertanyaan
+
+            </h2>
+
+            <div id="questionImage">
+
+            </div>
+
+            <div id="options">
+
+            </div>
+
+        </div>
+
+        <div class="navigation">
+
+            <button id="prevBtn">
+
+                ⬅ Sebelumnya
+
+            </button>
+
+            <button id="nextBtn">
+
+                Selanjutnya ➡
+
+            </button>
+
+            <button id="submitBtn">
+
+                🎯 Submit
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+    <!-- ===================== -->
+    <!-- HALAMAN HASIL -->
+    <!-- ===================== -->
+
+    <section id="resultScreen" class="screen">
+
+        <div class="logo">
+
+            🏆
+
+        </div>
+
+        <h1>
+
+            HASIL UJIAN
+
+        </h1>
+
+        <div class="scoreBox">
+
+            <h2 id="finalScore">
+
+                0
+
+            </h2>
+
+            <p>
+
+                dari 180 poin
+
+            </p>
+
+        </div>
+
+        <div class="summary">
+
+            <div>
+
+                <h3 id="correct">
+
+                    0
+
+                </h3>
+
+                <p>Benar</p>
+
+            </div>
+
+            <div>
+
+                <h3 id="wrong">
+
+                    0
+
+                </h3>
+
+                <p>Salah</p>
+
+            </div>
+
+            <div>
+
+                <h3 id="accuracy">
+
+                    0%
+
+                </h3>
+
+                <p>Akurasi</p>
+
+            </div>
+
+        </div>
+
+        <button onclick="location.reload()" class="btn-main">
+
+            🔄 Ulangi Tes
+
+        </button>
+
+    </section>
+
+</div>
+
+<script src="questions1.js"></script>
+<script src="questions2.js"></script>
+<script src="questions3.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+/* =====================================================
+   HALLOWEEN QUIZ THEME
+===================================================== */
+
+:root{
+
+--bg:#12071f;
+--card:#1d1233;
+--orange:#ff7b00;
+--orange2:#ff9800;
+--purple:#8b5cf6;
+--green:#00d084;
+--red:#ff4d6d;
+--text:#ffffff;
+--muted:#cbbbe8;
+--border:#37215e;
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+
+background:#12071f;
+background-image:
+radial-gradient(circle at top left,#47206c55 0%,transparent 40%),
+radial-gradient(circle at bottom right,#ff7b0030 0%,transparent 40%);
+
+color:white;
+
+overflow-x:hidden;
+
+min-height:100vh;
+
+}
+
+#particles{
+
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+pointer-events:none;
+
+background-image:
+
+radial-gradient(#ffffff22 2px,transparent 2px),
+radial-gradient(#ff7b0040 2px,transparent 2px);
+
+background-size:80px 80px;
+
+animation:fog 25s linear infinite;
+
+opacity:.4;
+
+}
+
+@keyframes fog{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-20px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+.container{
+
+width:95%;
+max-width:900px;
+
+margin:40px auto;
+
+}
+
+.screen{
+
+display:none;
+
+animation:fade .6s;
+
+}
+
+.screen.active{
+
+display:block;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.logo{
+
+font-size:80px;
+
+text-align:center;
+
+margin-bottom:20px;
+
+animation:float 3s infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+h1{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:10px;
+
+color:var(--orange);
+
+text-shadow:0 0 15px #ff7b00aa;
+
+}
+
+h2{
+
+margin-bottom:15px;
+
+}
+
+h3{
+
+text-align:center;
+
+color:#d2bdf8;
+
+margin-bottom:20px;
+
+}
+
+.card{
+
+background:var(--card);
+
+padding:30px;
+
+border-radius:20px;
+
+border:2px solid var(--border);
+
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+margin-top:30px;
+
+}
+
+.card ul{
+
+padding-left:25px;
+
+line-height:2;
+
+}
+
+.btn-main{
+
+margin-top:30px;
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+font-size:20px;
+
+font-weight:bold;
+
+border-radius:15px;
+
+background:linear-gradient(90deg,var(--orange),var(--orange2));
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:0 10px 25px rgba(255,123,0,.4);
+
+}
+
+.btn-main:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 15px 35px rgba(255,123,0,.6);
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.progress{
+
+flex:1;
+
+height:14px;
+
+background:#321f56;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin-right:20px;
+
+}
+
+#progressBar{
+
+height:100%;
+
+width:0%;
+
+background:linear-gradient(90deg,#8b5cf6,#ff7b00);
+
+transition:.4s;
+
+}
+
+#timer{
+
+width:90px;
+
+height:50px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:22px;
+
+font-weight:bold;
+
+border-radius:15px;
+
+background:#26143d;
+
+border:2px solid var(--orange);
+
+color:var(--orange);
+
+}
+
+.info{
+
+margin-bottom:20px;
+
+font-size:20px;
+
+font-weight:bold;
+
+color:#ceb8ff;
+
+}
+
+.questionCard{
+
+background:var(--card);
+
+padding:30px;
+
+border-radius:20px;
+
+border:2px solid var(--border);
+
+box-shadow:0 15px 40px rgba(0,0,0,.4);
+
+}
+
+#questionText{
+
+line-height:1.8;
+
+margin-bottom:25px;
+
+}
+
+#questionImage{
+
+margin-bottom:25px;
+
+text-align:center;
+
+}
+
+#questionImage img{
+
+max-width:100%;
+
+border-radius:15px;
+
+border:2px solid var(--orange);
+
+}
+
+#options{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.option{
+
+padding:18px;
+
+background:#271742;
+
+border:2px solid #43296f;
+
+border-radius:15px;
+
+cursor:pointer;
+
+transition:.25s;
+
+font-size:17px;
+
+}
+
+.option:hover{
+
+background:#34215b;
+
+border-color:var(--orange);
+
+transform:translateX(5px);
+
+}
+
+.option.selected{
+
+background:linear-gradient(90deg,#6d28d9,#8b5cf6);
+
+border-color:#ffffff;
+
+}
+
+.navigation{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:25px;
+
+gap:15px;
+
+}
+
+.navigation button{
+
+flex:1;
+
+padding:16px;
+
+font-size:18px;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+#prevBtn{
+
+background:#444;
+
+color:white;
+
+}
+
+#nextBtn{
+
+background:var(--orange);
+
+color:white;
+
+}
+
+#submitBtn{
+
+display:none;
+
+background:var(--green);
+
+color:#06280e;
+
+}
+
+.navigation button:hover{
+
+transform:translateY(-3px);
+
+}
+
+.scoreBox{
+
+background:var(--card);
+
+border:2px solid var(--border);
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+margin:25px 0;
+
+}
+
+#finalScore{
+
+font-size:70px;
+
+color:var(--orange);
+
+text-shadow:0 0 20px rgba(255,123,0,.6);
+
+}
+
+.summary{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:20px;
+
+margin-bottom:25px;
+
+}
+
+.summary div{
+
+background:var(--card);
+
+padding:25px;
+
+border-radius:15px;
+
+border:2px solid var(--border);
+
+text-align:center;
+
+}
+
+.summary h3{
+
+font-size:36px;
+
+margin-bottom:10px;
+
+}
+
+.summary p{
+
+color:#cdbcf2;
+
+}
+
+@media(max-width:768px){
+
+h1{
+
+font-size:30px;
+
+}
+
+.logo{
+
+font-size:60px;
+
+}
+
+.navigation{
+
+flex-direction:column;
+
+}
+
+.summary{
+
+grid-template-columns:1fr;
+
+}
+
+.top{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.progress{
+
+width:100%;
+margin-right:0;
+
+}
+
+#timer{
+
+width:100%;
+
+}
+
+.card,
+.questionCard{
+
+padding:20px;
+
+}
+
+.option{
+
+font-size:15px;
+
+padding:15px;
+
+}
+
+}
+
+/* ============================================================
+   HALLOWEEN QUIZ ENGINE
+============================================================ */
+
+let questions = [];
+
+// menggabungkan seluruh file soal
+if (typeof questionsPart1 !== "undefined")
+    questions = questions.concat(questionsPart1);
+
+if (typeof questionsPart2 !== "undefined")
+    questions = questions.concat(questionsPart2);
+
+if (typeof questionsPart3 !== "undefined")
+    questions = questions.concat(questionsPart3);
+
+let currentQuestion = 0;
+
+let answers = new Array(90).fill(null);
+
+let timer = 30;
+let countdown = null;
+
+/* ========================================================= */
+
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("questionText");
+const questionImage = document.getElementById("questionImage");
+const options = document.getElementById("options");
+
+const progressBar = document.getElementById("progressBar");
+
+const timerBox = document.getElementById("timer");
+
+const startBtn = document.getElementById("startBtn");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+/* ========================================================= */
+
+startBtn.addEventListener("click", startQuiz);
+
+prevBtn.addEventListener("click", previousQuestion);
+
+nextBtn.addEventListener("click", nextQuestion);
+
+submitBtn.addEventListener("click", submitQuiz);
+
+/* ========================================================= */
+
+function startQuiz(){
+
+startScreen.classList.remove("active");
+
+quizScreen.classList.add("active");
+
+showQuestion();
+
+}
+
+/* ========================================================= */
+
+function showQuestion(){
+
+clearInterval(countdown);
+
+timer=30;
+
+startTimer();
+
+let q=questions[currentQuestion];
+
+questionNumber.innerHTML=
+"Soal "+(currentQuestion+1)+" / "+questions.length;
+
+questionText.innerHTML=q.question;
+
+progressBar.style.width=
+((currentQuestion+1)/questions.length*100)+"%";
+
+/* gambar */
+
+questionImage.innerHTML="";
+
+if(q.image){
+
+questionImage.innerHTML=
+'<img src="'+q.image+'" alt="">';
+
+}
+
+/* pilihan */
+
+options.innerHTML="";
+
+q.options.forEach(function(item,index){
+
+let div=document.createElement("div");
+
+div.className="option";
+
+if(answers[currentQuestion]==index){
+
+div.classList.add("selected");
+
+}
+
+div.innerHTML=
+
+"<b>"+String.fromCharCode(65+index)+".</b> "+item;
+
+div.onclick=function(){
+
+selectAnswer(index);
+
+};
+
+options.appendChild(div);
+
+});
+
+prevBtn.disabled=currentQuestion==0;
+
+if(currentQuestion==questions.length-1){
+
+nextBtn.style.display="none";
+
+submitBtn.style.display="block";
+
+}else{
+
+nextBtn.style.display="block";
+
+submitBtn.style.display="none";
+
+}
+
+}
+
+/* ========================================================= */
+
+function selectAnswer(index){
+
+answers[currentQuestion]=index;
+
+document.querySelectorAll(".option").forEach(function(x){
+
+x.classList.remove("selected");
+
+});
+
+document.querySelectorAll(".option")[index]
+.classList.add("selected");
+
+}
+
+/* ========================================================= */
+
+function nextQuestion(){
+
+if(currentQuestion<questions.length-1){
+
+currentQuestion++;
+
+showQuestion();
+
+}
+
+}
+
+/* ========================================================= */
+
+function previousQuestion(){
+
+if(currentQuestion>0){
+
+currentQuestion--;
+
+showQuestion();
+
+}
+
+}
+
+/* ========================================================= */
+
+function startTimer(){
+
+timerBox.innerHTML=timer;
+
+countdown=setInterval(function(){
+
+timer--;
+
+timerBox.innerHTML=timer;
+
+if(timer<=10){
+
+timerBox.style.color="#ff4444";
+
+timerBox.style.borderColor="#ff4444";
+
+}else{
+
+timerBox.style.color="#ff7b00";
+
+timerBox.style.borderColor="#ff7b00";
+
+}
+
+if(timer<=0){
+
+clearInterval(countdown);
+
+if(currentQuestion<questions.length-1){
+
+currentQuestion++;
+
+showQuestion();
+
+}else{
+
+submitQuiz();
+
+}
+
+}
+
+},1000);
+
+}
+
+/* ========================================================= */
+
+function submitQuiz(){
+
+clearInterval(countdown);
+
+let benar=0;
+
+let salah=0;
+
+let skor=0;
+
+questions.forEach(function(q,i){
+
+if(answers[i]==q.answer){
+
+benar++;
+
+skor+=2;
+
+}else{
+
+salah++;
+
+}
+
+});
+
+quizScreen.classList.remove("active");
+
+resultScreen.classList.add("active");
+
+document.getElementById("finalScore").innerHTML=skor;
+
+document.getElementById("correct").innerHTML=benar;
+
+document.getElementById("wrong").innerHTML=salah;
+
+let akurasi=
+
+Math.round((benar/questions.length)*100);
+
+document.getElementById("accuracy").innerHTML=
+
+akurasi+"%";
+
+}
+
+/* ========================================================= */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="ArrowRight"){
+
+if(currentQuestion<questions.length-1){
+
+nextQuestion();
+
+}
+
+}
+
+if(e.key==="ArrowLeft"){
+
+if(currentQuestion>0){
+
+previousQuestion();
+
+}
+
+}
+
+});
+
+/* ========================================================= */
+
+console.log(
+"🎃 Halloween Quiz Loaded Successfully"
+);
+
+const questionsPart1 = [
+
+{
+id:1,
+question:"Berapa BIN kartu BCA Card Platinum?",
+image:"",
+options:[
+"4556 33XX",
+"4453 77XX",
+"1688 70XX",
+"4316 55XX"
+],
+answer:0
+},
+
+{
+id:2,
+question:"Batas umur pemohon kartu utama pada saat mengajukan aplikasi permohonan adalah...",
+image:"",
+options:[
+"min. 21 tahun atau telah menikah dan maksimum 65 tahun",
+"min. 17 tahun atau telah menikah dan maksimum tidak ada batasan usia",
+"21 tahun dan maksimum 65 tahun",
+"min. 21 tahun atau telah menikah dan maksimum 60 tahun"
+],
+answer:0
+},
+
+{
+id:3,
+question:"Pendapatan minimum calon pemegang kartu kredit utama ialah...",
+image:"",
+options:[
+"Rp 5 juta/bulan",
+"Rp 3 juta/bulan",
+"Rp 1 juta/bulan",
+"sesuai UMR"
+],
+answer:1
+},
+
+{
+id:4,
+question:"Berikut biaya bunga kartu kredit BCA...",
+image:"",
+options:[
+"2% per bulan",
+"1,25% per bulan",
+"0,75% per bulan",
+"1,75% per bulan"
+],
+answer:3
+},
+
+{
+id:5,
+question:"Masa Berlaku kartu Mastercard Black adalah...",
+image:"",
+options:[
+"7 tahun",
+"4 tahun",
+"5 tahun",
+"3 tahun"
+],
+answer:2
+},
+
+{
+id:6,
+question:"Tanggal Cetak Tagihan BCA Card Smartcash yaitu...",
+image:"",
+options:[
+"Tanggal 18",
+"Tanggal 25",
+"Tanggal 1",
+"Tanggal 20"
+],
+answer:1
+},
+
+{
+id:7,
+question:"Berikut data yang tidak boleh diinformasikan, kecuali...",
+image:"",
+options:[
+"Customer Number",
+"No HP / Telepon",
+"Limit Cash Advance",
+"Tanggal Cetak"
+],
+answer:3
+},
+
+{
+id:8,
+question:"Berikut jenis kartu kredit yang tidak dibebankan OGK...",
+image:"",
+options:[
+"BCA Card Platinum, BCA Card Everyday, BCA Unionpay",
+"Visa Signature Singapore Airline, MasterCard Black, BCA Card Platinum",
+"BCA Card Hartono, MasterCard Black, Mastercard Matahari",
+"MasterCard Tiket.com, Mastercard Globe, Visa Card Batman"
+],
+answer:0
+},
+
+{
+id:9,
+question:"Biaya iuran kartu tambahan nama orang lain BCA Card Platinum adalah...",
+image:"",
+options:[
+"Rp175.000",
+"Rp100.000",
+"Free",
+"Rp250.000"
+],
+answer:3
+},
+
+{
+id:10,
+question:"Berapa BIN kartu Mastercard Black?",
+image:"",
+options:[
+"5432 48XX",
+"5409 12XX",
+"5229 90XX",
+"5203 58XX"
+],
+answer:1
+},
+{
+id:11,
+question:"Berikut sarana pengajuan kartu kredit baru kecuali...",
+image:"",
+options:[
+"Cabang",
+"Halo BCA",
+"Oneklik",
+"Apply Credit Card Online (ACCO)"
+],
+answer:2
+},
+
+{
+id:12,
+question:"Syarat pengajuan kartu kredit melalui ACCO, kecuali...",
+image:"",
+options:[
+"WNI, 21-65 tahun",
+"WNA, 21-65 tahun",
+"e-KTP dan NPWP (jika ada)",
+"Minimal penghasilan 3 juta per bulan"
+],
+answer:1
+},
+
+{
+id:13,
+question:"Besarnya late charge adalah...",
+image:"",
+options:[
+"3% dari total tagihan per customer dan tidak melebihi Rp150.000",
+"1% dari total tagihan per customer dan tidak melebihi Rp50.000",
+"1% dari total tagihan per customer dan tidak melebihi Rp100.000",
+"4% dari total tagihan per customer dan minimal Rp40.000"
+],
+answer:0
+},
+
+{
+id:14,
+question:"Reward akan diberikan BCA Card Everyday sebesar...",
+image:"",
+options:[
+"0,3%",
+"0,2%",
+"0,5%",
+"15%"
+],
+answer:2
+},
+
+{
+id:15,
+question:"Biaya ganti kartu BCA Smart Cash karena hilang sebesar...",
+image:"",
+options:[
+"Free",
+"Rp40.000",
+"Rp30.000",
+"Rp50.000"
+],
+answer:1
+},
+
+{
+id:16,
+question:"Berikut biaya Overlimit Kartu Kredit BCA...",
+image:"",
+options:[
+"Free",
+"Rp40.000",
+"Rp30.000",
+"Rp50.000"
+],
+answer:1
+},
+
+{
+id:17,
+question:"Ketentuan limit Kartu BCA Gold adalah...",
+image:"",
+options:[
+"Min. Rp10 juta - Maks. Rp100 juta",
+"Min. Rp5 juta - Maks. Rp100 juta",
+"Min. Rp3 juta - Tidak Terbatas",
+"Min. Rp3 juta - Rp100 juta"
+],
+answer:1
+},
+
+{
+id:18,
+question:"Batas minimal limit untuk jenis kartu BCA Card Smartcash untuk merchant adalah...",
+image:"",
+options:[
+"Rp20 juta - Rp200 juta",
+"Rp10 juta - Rp100 juta",
+"Rp50 juta - Rp250 juta",
+"Rp30 juta - Rp300 juta"
+],
+answer:2
+},
+
+{
+id:19,
+question:"626279 merupakan BIN kartu...",
+image:"",
+options:[
+"BCA Card Unionpay",
+"American Express",
+"BCA Card Everyday Hartono",
+"Visa Card Corporate"
+],
+answer:0
+},
+
+{
+id:20,
+question:"Berikut karakteristik BCA Card Smartcash yang salah, kecuali...",
+image:"",
+options:[
+"Limit gabungan terpisah dengan kartu kredit yang lain",
+"Tidak memiliki fitur autopay",
+"Terdiri dari 15 digit nomor kartu",
+"Minimum limit Cash Advance 20%"
+],
+answer:0
+},{
+id:21,
+question:"Dibawah ini adalah penyebab CH dikenakan biaya ganti kartu...",
+image:"",
+options:[
+"Reopen R/S",
+"Hilang",
+"Kartu diketahui orang lain",
+"Upgrade Kartu"
+],
+answer:3
+},
+
+{
+id:22,
+question:"Minimal pembayaran tagihan kartu kredit adalah...",
+image:"",
+options:[
+"10% dari total tagihan atau minimal Rp50.000",
+"5% dari total tagihan atau minimal Rp100.000",
+"3% dari total tagihan atau minimal Rp50.000",
+"5% dari total tagihan atau minimal Rp50.000"
+],
+answer:3
+},
+
+{
+id:23,
+question:"Perhitungan tanggal jatuh tempo tagihan kartu kredit adalah...",
+image:"",
+options:[
+"11 hari kerja dari tanggal cetak",
+"16 hari kerja dari tanggal cetak",
+"16 hari kalender dari tanggal cetak",
+"15 hari kalender dari tanggal cetak"
+],
+answer:2
+},
+
+{
+id:24,
+question:"Minimal kredit limit kartu tambahan jenis Mastercard Black adalah...",
+image:"",
+options:[
+"Minimal Rp5.000.000",
+"Minimal Rp3.000.000",
+"Minimal Rp2.000.000",
+"Minimal Rp1.000.000"
+],
+answer:0
+},
+
+{
+id:25,
+question:"Biaya permintaan Copy Faktur untuk kartu BCA Card Platinum adalah...",
+image:"",
+options:[
+"Free",
+"Rp40.000",
+"Rp30.000",
+"Rp50.000"
+],
+answer:2
+},
+
+{
+id:26,
+question:"Berikut adalah cara melakukan pendaftaran Autopay, kecuali...",
+image:"",
+options:[
+"Datang ke cabang BCA terdekat",
+"Menghubungi Halo BCA 1500888",
+"Website BCA",
+"SMS ketik 'Autopay' kirim ke 68889"
+],
+answer:3
+},
+
+{
+id:27,
+question:"Berikut transaksi di Kartu Kredit BCA MasterCard yang tidak mendapat reward, kecuali...",
+image:"",
+options:[
+"Autopay BCA",
+"Transaksi Cash Advance",
+"Pembayaran listrik",
+"Transaksi di Prudential"
+],
+answer:2
+},
+
+{
+id:28,
+question:"Arti Issued dalam reward adalah...",
+image:"",
+options:[
+"Pengumpulan reward rupiah sampai tagihan bulan sebelumnya",
+"Penambahan reward rupiah sampai transaksi terakhir pada lembar tagihan terakhir",
+"Penukaran reward rupiah sampai tagihan bulan terakhir",
+"Penyesuaian atau koreksi pengumpulan reward rupiah"
+],
+answer:1
+},
+
+{
+id:29,
+question:"Biaya Autopay PAMJAYA adalah...",
+image:"",
+options:[
+"Rp2.500",
+"Rp5.000",
+"Rp3.000",
+"Rp3.500"
+],
+answer:2
+},
+
+{
+id:30,
+question:"Batas maksimum penarikan Cash Advance adalah...",
+image:"",
+options:[
+"50% dari limit kredit",
+"40% dari limit kredit",
+"30% dari limit kredit",
+"20% dari limit kredit"
+],
+answer:0
+}
+
+];
+
+const questionsPart2 = [
+
+{
+id:31,
+question:"Biaya bunga cicilan untuk tenor 12 bulan pada kartu kredit BCA Everyday Card adalah...",
+image:"",
+options:[
+"0.50% per bulan",
+"1.75% per bulan",
+"0.75% per bulan",
+"1.25% per bulan"
+],
+answer:3
+},
+
+{
+id:32,
+question:"Berikut pernyataan yang benar mengenai Cicilan BCA adalah...",
+image:"",
+options:[
+"Pembatalan Cicilan BCA dikenakan biaya penalty Rp100.000 per transaksi cicilan",
+"Periode cicilan: 3, 6, 9, 12, 15, 18, 21, 27, 36 bulan",
+"Minimum transaksi belanja dalam 1 struk Rp1.000.000",
+"Transaksi Cash Advance dapat diubah menjadi cicilan"
+],
+answer:1
+},
+
+{
+id:33,
+question:"Bagaimana rumus Premi Credit Life jika CH memiliki tagihan cicilan?",
+image:"",
+options:[
+"0,4% × (total tagihan + outstanding cicilan)",
+"0,4% × total tagihan",
+"0,4% × (total tagihan − outstanding cicilan)",
+"4% × (total tagihan + outstanding cicilan)"
+],
+answer:0
+},
+
+{
+id:34,
+question:"Jumlah maksimum santunan yang akan dibayarkan PCL adalah...",
+image:"",
+options:[
+"Rp5 juta",
+"Rp25 juta",
+"Rp50 juta",
+"Rp100 juta"
+],
+answer:2
+},
+
+{
+id:35,
+question:"Berikut pernyataan yang benar mengenai 3D Secure, kecuali...",
+image:"",
+options:[
+"Panjang OTP 6 digit",
+"OTP terblokir setelah 5 kali salah (akumulatif)",
+"Berlaku bagi seluruh kartu kredit BCA VISA, MasterCard, Amex Platinum dan JCB Black",
+"OTP dikirim ke nomor CDMA"
+],
+answer:3
+},
+
+{
+id:36,
+question:"Berikut format password e-statement yang sesuai adalah...",
+image:"",
+options:[
+"ddmmyy (Tanggal Lahir CH)",
+"ddmmyyyy (Tanggal Lahir CH)",
+"yyyymmdd (Tanggal Lahir CH)",
+"yymmdd (Tanggal Lahir CH)"
+],
+answer:1
+},
+
+{
+id:37,
+question:"Berikut pilihan persentase autodebet yang sesuai, kecuali...",
+image:"",
+options:[
+"10%",
+"30%",
+"50%",
+"70%"
+],
+answer:3
+},
+
+{
+id:38,
+question:"Pada 18 Januari 2022 dilakukan penutupan SMS BCA. Keyword yang ditutup adalah...",
+image:"",
+options:[
+"Cicilan",
+"Aktivasi kartu kredit",
+"Reward",
+"Kode otentikasi"
+],
+answer:2
+},
+
+{
+id:39,
+question:"Periode cicilan Instant Cash adalah...",
+image:"",
+options:[
+"3, 6, dan 9 bulan",
+"3, 6, dan 12 bulan",
+"3, 12, dan 36 bulan",
+"12, 15, dan 18 bulan"
+],
+answer:1
+},
+
+{
+id:40,
+question:"Berapa minimal sisa kredit limit saat pengajuan Instant Cash?",
+image:"",
+options:[
+"40% dari total kredit limit gabungan",
+"30% dari total kredit limit gabungan",
+"20% dari total kredit limit gabungan",
+"50% dari total kredit limit gabungan"
+],
+answer:2
+},
+{
+id:41,
+question:"Berikut cara pembayaran kartu kredit yang tidak real time adalah...",
+image:"",
+options:[
+"Autodebet",
+"myBCA",
+"Mobile Banking BCA (m-BCA)",
+"Melalui ATM BCA"
+],
+answer:0
+},
+
+{
+id:42,
+question:"Berapa limit default yang diberikan untuk transaksi Contactless?",
+image:"",
+options:[
+"Rp200 juta",
+"Rp10 juta",
+"> Rp1 juta",
+"≤ Rp1 juta"
+],
+answer:3
+},
+
+{
+id:43,
+question:"Limit Kartu Kredit Contactless Dalam Negeri per transaksi adalah...",
+image:"",
+options:[
+"Rp200 juta",
+"Rp10 juta",
+"> Rp1 juta",
+"≤ Rp1 juta"
+],
+answer:3
+},
+
+{
+id:44,
+question:"Berikut produk yang dapat diajukan untuk fitur Autopay, kecuali...",
+image:"",
+options:[
+"Exelcomindo",
+"PLN",
+"BPJS Ketenagakerjaan",
+"Biznet"
+],
+answer:3
+},
+
+{
+id:45,
+question:"Batas minimum penarikan tunai Cash Advance kartu kredit BCA adalah...",
+image:"",
+options:[
+"Rp500.000",
+"Rp100.000",
+"Rp50.000",
+"Sesuai pecahan di mesin ATM"
+],
+answer:3
+},
+
+{
+id:46,
+question:"Biaya administrasi transaksi Cash Advance di counter jika menggunakan kartu kredit bank lain adalah...",
+image:"",
+options:[
+"Rp75.000 per transaksi",
+"Rp20.000 per transaksi",
+"Tergantung bank penerbit",
+"Rp5.000 per transaksi"
+],
+answer:2
+},
+
+{
+id:47,
+question:"Block Code kartu kredit yang transaksinya tidak dapat diproses menjadi transaksi cicilan adalah...",
+image:"",
+options:[
+"A, G, L, R, S, W, X, T, N",
+"L, P, C, N, R, A, W, F, X, D, H dan T",
+"L, P, C, B, R, S, W, F, X, D, H dan I",
+"L, V, G, A, R, S, W, F, X, D, H dan I"
+],
+answer:1
+},
+
+{
+id:48,
+question:"Pengajuan Cicilan BCA dapat dilakukan melalui sarana berikut, kecuali...",
+image:"",
+options:[
+"SMS",
+"myBCA",
+"m-BCA",
+"KlikBCA Individu"
+],
+answer:3
+},
+
+{
+id:49,
+question:"Berikut jenis rekening yang dapat menerima fasilitas Autodebet, kecuali...",
+image:"",
+options:[
+"Tahapan Xpresi",
+"TabunganKu",
+"Giro (Rupiah)",
+"Tahapan Berjangka"
+],
+answer:3
+},
+
+{
+id:50,
+question:"Maksimal limit pinjaman yang diberikan untuk Instant Cash adalah...",
+image:"",
+options:[
+"50% dari sisa Limit Gabungan (minimal Rp500.000)",
+"50% dari sisa Limit Gabungan",
+"40% dari sisa Limit Gabungan",
+"20% dari sisa Limit Gabungan"
+],
+answer:0
+},{
+id:51,
+question:"Untuk mengetahui detail transaksi yang sudah terposting adalah...",
+image:"",
+options:[
+"PCTD",
+"PCIQ",
+"PCIK",
+"PCIH"
+],
+answer:0
+},
+
+{
+id:52,
+question:"Aplikasi untuk memblokir kartu kredit CH yang hilang melalui Base24 adalah...",
+image:"",
+options:[
+"TLF",
+"PTLF",
+"CAF",
+"CSTT"
+],
+answer:1
+},
+
+{
+id:53,
+question:"Aplikasi untuk permintaan Kode Otentikasi PIN Kartu Kredit adalah...",
+image:"",
+options:[
+"BCIR",
+"BCBD",
+"BCAC",
+"BCEP"
+],
+answer:3
+},
+
+{
+id:54,
+question:"Pada gambar berikut, berapa banyak kartu yang dimiliki CH?",
+image:"images/soal54.png",
+options:[
+"1 kartu",
+"3 kartu",
+"2 kartu",
+"4 kartu"
+],
+answer:null
+},
+
+{
+id:55,
+question:"Untuk melihat jenis pengiriman tagihan CH adalah di...",
+image:"",
+options:[
+"PCIC screen 1",
+"PCIC screen 2",
+"PCIC screen 3",
+"PCIC screen 4"
+],
+answer:2
+},
+
+{
+id:56,
+question:"Untuk melakukan verifikasi data nasabah, menu di Cardpack yang dipergunakan adalah...",
+image:"",
+options:[
+"PCIB & PCTD",
+"PCIH & PCSN",
+"PCIK & PCIB",
+"PCIC & PCIK"
+],
+answer:3
+},
+
+{
+id:57,
+question:"Pada gambar berikut, tanggal cetak CH adalah...",
+image:"images/soal57.png",
+options:[
+"Tanggal 20",
+"Tanggal 06",
+"Tanggal 11",
+"Tanggal 12"
+],
+answer:null
+},
+
+{
+id:58,
+question:"Pada gambar berikut, persentase autodebet CH adalah...",
+image:"images/soal58.png",
+options:[
+"Tidak aktif",
+"100%",
+"10%",
+"30%"
+],
+answer:null
+},
+
+{
+id:59,
+question:"Untuk mengetahui data CH melalui tanggal lahir adalah...",
+image:"",
+options:[
+"BCBD",
+"BCAC",
+"BCRS",
+"CESN"
+],
+answer:0
+},
+
+{
+id:60,
+question:"Pada gambar di bawah ada berapa transaksi yang masih belum terposting?",
+image:"images/soal60.png",
+options:[
+"1 transaksi",
+"Tidak ada transaksi",
+"3 transaksi",
+"2 transaksi"
+],
+answer:null
+}
+
+];
+
+const questionsPart3 = [
+
+{
+id:61,
+question:"Aplikasi untuk mengecek nomor HP untuk transaksi Online adalah...",
+image:"",
+options:[
+"PCIK",
+"PCIB",
+"PCIL Screen 2",
+"PCIL Screen 3"
+],
+answer:2
+},
+
+{
+id:62,
+question:"Block Code 'P' pada PCIK berarti...",
+image:"",
+options:[
+"Telat bayar H+1 sampai 29 hari",
+"Telat bayar H+1 sampai 60 hari",
+"Kartu belum aktif",
+"Kartu normal"
+],
+answer:2
+},
+
+{
+id:63,
+question:"Aplikasi untuk cek status pengajuan naik limit melalui aplikasi e-channel adalah...",
+image:"",
+options:[
+"BCBD",
+"CESN",
+"PCSN",
+"CCMS"
+],
+answer:3
+},
+
+{
+id:64,
+question:"Pada gambar di bawah menu apa yang dipilih untuk melihat total reward CH?",
+image:"images/soal64.png",
+options:[
+"Inquiry Reward",
+"Inquiry Transaction",
+"Non-EDC Transaction",
+"Inquiry Adjustment"
+],
+answer:null
+},
+
+{
+id:65,
+question:"Pada gambar berikut bagaimana status pengiriman kartu kredit CH?",
+image:"images/soal65.png",
+options:[
+"Sudah diterima",
+"Retur",
+"Dalam pengiriman",
+"Menunggu proses pick up"
+],
+answer:null
+},
+
+{
+id:66,
+question:"ZIP Code 'J' pada menu PCIC artinya...",
+image:"",
+options:[
+"Autodebet rekening Tahapan",
+"Autodebet rekening Tapres",
+"Autodebet rekening Giro",
+"Autodebet rekening Deposito"
+],
+answer:2
+},
+
+{
+id:67,
+question:"PTLF digunakan untuk melakukan pengecekan...",
+image:"",
+options:[
+"Lokasi mesin EDC",
+"Lokasi mesin ATM",
+"Lokasi mesin CRM",
+"Transaksi lewat mesin EDC"
+],
+answer:0
+},
+
+{
+id:68,
+question:"Pada gambar berikut ada berapa kartu kredit CH yang aktif?",
+image:"images/soal68.png",
+options:[
+"4 kartu",
+"3 kartu",
+"2 kartu",
+"Tidak ada yang aktif"
+],
+answer:null
+},
+
+{
+id:69,
+question:"Pada gambar di bawah berapa jumlah tagihan CH yang perlu dibayarkan?",
+image:"images/soal69.png",
+options:[
+"Rp4.210.795",
+"Rp210.540",
+"Rp4.210.759",
+"Rp210.450"
+],
+answer:null
+},
+
+{
+id:70,
+question:"Pada gambar di bawah jenis transaksi apa yang tidak dapat dilakukan CH?",
+image:"images/soal70.png",
+options:[
+"Transaksi Online",
+"Transaksi Domestik",
+"Transaksi Internasional",
+"Transaksi Contactless"
+],
+answer:null
+},
+{
+id:71,
+question:"Pada gambar di bawah status kartu BCA Card Everyday adalah...",
+image:"images/soal71.png",
+options:[
+"Normal",
+"Counterfeit",
+"High Balance (Over Limit)",
+"Frozen"
+],
+answer:null
+},
+
+{
+id:72,
+question:"Pada gambar di bawah ini status PIN kartu kredit Visa Card Batman diaktifkan melalui...",
+image:"images/soal72.png",
+options:[
+"myBCA",
+"Mesin ATM",
+"Website",
+"m-BCA"
+],
+answer:null
+},
+
+{
+id:73,
+question:"Arti status 'W' pada kartu kredit CH adalah...",
+image:"",
+options:[
+"Normal",
+"Counterfeit",
+"High Balance (Over Limit)",
+"Frozen"
+],
+answer:3
+},
+
+{
+id:74,
+question:"Aplikasi BCEP berfungsi untuk...",
+image:"",
+options:[
+"Mengubah status kartu kredit",
+"Melihat status Autopay",
+"Mengubah dan membatalkan transaksi cicilan",
+"Memproses pemindahan transaksi cicilan"
+],
+answer:2
+},
+
+{
+id:75,
+question:"Pengertian status laporan 'Owned' pada CRM Halo adalah...",
+image:"",
+options:[
+"Laporan sudah selesai diproses",
+"Laporan tidak jadi diproses",
+"Semua jawaban salah",
+"Laporan sedang diproses oleh unit atau unit bagian lain"
+],
+answer:3
+},
+
+{
+id:76,
+question:"Berikut hal yang sesuai tentang prosedur aktivasi kartu kredit reissue, kecuali...",
+image:"",
+options:[
+"Aktivasi kartu kredit reissue tidak perlu membuat PIN kembali",
+"Jika kartu kredit perpanjangan diaktivasi melalui CRM maka kartu lama dengan status 1 sudah tidak dapat digunakan",
+"Aktivasi kartu kredit reissue mengubah jenis kartu",
+"Masa expired date bertambah 7 tahun"
+],
+answer:2
+},
+
+{
+id:77,
+question:"Block Code F memiliki arti...",
+image:"",
+options:[
+"Telat bayar 1–29 hari",
+"Telat bayar 30–89 hari",
+"Telat bayar 90–120 hari",
+"Telat bayar lebih dari 120 hari"
+],
+answer:1
+},
+
+{
+id:78,
+question:"Kode transaksi PCTD 4100 ialah...",
+image:"",
+options:[
+"Transaksi yang sudah dikreditkan langsung dari merchant",
+"Pembebanan tagihan (transaksi CH)",
+"Transaksi tarik tunai (Cash Advance)",
+"Pembebanan biaya administrasi (UI, OL, LC, OGK, Copy Faktur, dll)"
+],
+answer:1
+},
+
+{
+id:79,
+question:"Kode apa yang harus diinput pada aplikasi di bawah jika CCO menginput nomor kartu kredit?",
+image:"images/soal79.png",
+options:[
+"C",
+"P",
+"B",
+"X"
+],
+answer:null
+},
+
+{
+id:80,
+question:"Menu apa yang digunakan untuk melakukan aktivasi kartu kredit perpanjangan?",
+image:"",
+options:[
+"Create Request",
+"Activate",
+"Change Status",
+"Closed"
+],
+answer:1
+},{
+id:81,
+question:"Berikut syarat pengajuan kartu kredit Smartcash yang sesuai, kecuali...",
+image:"",
+options:[
+"Perorangan/WNI usia minimum 21 tahun dan maksimum 65 tahun. Khusus Rekening BCA Smartcash dapat diajukan badan usaha.",
+"Memiliki omzet minimum Rp30 juta per bulan",
+"Data SLIK dilaporkan berstatus lancar",
+"Usia minimum pengajuan 17 tahun atau sudah menikah"
+],
+answer:3
+},
+
+{
+id:82,
+question:"Pada 18 Januari 2022 dilakukan penutupan SMS BCA Tahap 2/Final terkait SMS Kartu Kredit. Keyword yang tidak ditutup adalah...",
+image:"",
+options:[
+"Reg",
+"Unreg",
+"Reward",
+"Status"
+],
+answer:2
+},
+
+{
+id:83,
+question:"Berikut tanggal cycle yang dapat dipilih untuk kartu kredit, kecuali...",
+image:"",
+options:[
+"1",
+"3",
+"28",
+"25"
+],
+answer:1
+},
+
+{
+id:84,
+question:"Berapa santunan untuk ahli waris Premi Credit Life?",
+image:"",
+options:[
+"Rp5 juta",
+"Rp3 juta",
+"Rp2 juta",
+"Rp25 juta"
+],
+answer:3
+},
+
+{
+id:85,
+question:"Aplikasi yang digunakan untuk melakukan pengecekan tanggal penagihan iuran tahunan ialah...",
+image:"",
+options:[
+"PCIL Screen 3",
+"PCIL Screen 2",
+"PCML Screen 1",
+"PCML Screen 2"
+],
+answer:2
+},
+
+{
+id:86,
+question:"Untuk melihat data NPWP update yang sudah dilakukan pemadanan pada aplikasi...",
+image:"",
+options:[
+"PCIC Screen 2",
+"PCIC Screen 4",
+"PCIC Screen 1",
+"PCIC Screen 3"
+],
+answer:1
+},
+
+{
+id:87,
+question:"Kode 099 pada nomor handphone pada gambar di bawah berarti...",
+image:"images/soal87.png",
+options:[
+"Nomor tersebut terindikasi tidak aktif",
+"Nomor tersebut terindikasi milik orang lain",
+"Nomor tersebut terindikasi salah",
+"Nomor tersebut terindikasi sudah terdaftar di CN orang lain"
+],
+answer:null
+},
+
+{
+id:88,
+question:"Aplikasi yang digunakan untuk melakukan perubahan status kartu kredit ialah...",
+image:"",
+options:[
+"PCML",
+"PCIK",
+"PCTD",
+"PCIK"
+],
+answer:0
+},
+
+{
+id:89,
+question:"Apa yang harus agent lakukan jika CH menginformasikan kartu kreditnya hilang?",
+image:"",
+options:[
+"Tawarkan pemblokiran di awal lalu verifikasi dan buatkan laporan",
+"Verifikasi lalu tawarkan pemblokiran",
+"Verifikasi dan buatkan laporan pengiriman kartu kredit yang baru",
+"Buatkan laporan blokir kartu kredit dan bacakan transaksi keluar"
+],
+answer:0
+},
+
+{
+id:90,
+question:"Berikut ketentuan pengiriman kartu kredit yang benar, kecuali...",
+image:"",
+options:[
+"JABODETABEK 3 hari kerja",
+"Kotamadya non JABODETABEK 4 hari kerja",
+"Kabupaten non JABODETABEK 5 hari kerja",
+"Kabupaten non JABODETABEK 4 hari kerja"
+],
+answer:3
+}
+
+];
