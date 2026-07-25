@@ -42,7 +42,7 @@ answer:3
 {
 id:64,
 question:"Pada gambar di bawah menu apa yang dipilih untuk melihat total reward CH?",
-image:"images/soal64.png",
+image:"soal64.png",
 options:[
 "Inquiry Reward",
 "Inquiry Transaction",
@@ -55,7 +55,7 @@ answer:null
 {
 id:65,
 question:"Pada gambar berikut bagaimana status pengiriman kartu kredit CH?",
-image:"images/soal65.png",
+image:"soal65.png",
 options:[
 "Sudah diterima",
 "Retur",
@@ -94,7 +94,7 @@ answer:0
 {
 id:68,
 question:"Pada gambar berikut ada berapa kartu kredit CH yang aktif?",
-image:"images/soal68.png",
+image:"soal68.png",
 options:[
 "4 kartu",
 "3 kartu",
@@ -107,7 +107,7 @@ answer:null
 {
 id:69,
 question:"Pada gambar di bawah berapa jumlah tagihan CH yang perlu dibayarkan?",
-image:"images/soal69.png",
+image:"soal69.png",
 options:[
 "Rp4.210.795",
 "Rp210.540",
@@ -120,7 +120,7 @@ answer:null
 {
 id:70,
 question:"Pada gambar di bawah jenis transaksi apa yang tidak dapat dilakukan CH?",
-image:"images/soal70.png",
+image:"soal70.png",
 options:[
 "Transaksi Online",
 "Transaksi Domestik",
@@ -132,7 +132,7 @@ answer:null
 {
 id:71,
 question:"Pada gambar di bawah status kartu BCA Card Everyday adalah...",
-image:"images/soal71.png",
+image:"soal71.png",
 options:[
 "Normal",
 "Counterfeit",
@@ -145,7 +145,7 @@ answer:null
 {
 id:72,
 question:"Pada gambar di bawah ini status PIN kartu kredit Visa Card Batman diaktifkan melalui...",
-image:"images/soal72.png",
+image:"soal72.png",
 options:[
 "myBCA",
 "Mesin ATM",
@@ -236,7 +236,7 @@ answer:1
 {
 id:79,
 question:"Kode apa yang harus diinput pada aplikasi di bawah jika CCO menginput nomor kartu kredit?",
-image:"images/soal79.png",
+image:"soal79.png",
 options:[
 "C",
 "P",
@@ -338,7 +338,7 @@ answer:1
 {
 id:87,
 question:"Kode 099 pada nomor handphone pada gambar di bawah berarti...",
-image:"images/soal87.png",
+image:"soal87.png",
 options:[
 "Nomor tersebut terindikasi tidak aktif",
 "Nomor tersebut terindikasi milik orang lain",
